@@ -1,0 +1,10 @@
+services:
+  cookit:
+    build: .
+    container_name: cookit-sababa
+    ports:
+      - "8054:8054"
+    env_file: .env
+    volumes:
+      - ./data:/app/data      # users, projects, reviews and uploads survive rebuilds
+    restart: unless-stopped
